@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INDU Go | Βιομηχανική Συντήρηση</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet map -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- SHARED HEADER -->
+    <header class="app-header">
+     <div class="status-bar">
+         <span id="live-clock">9:41</span>
+         <span class="status-icons">● ▰ ▰</span>
+     </div>
+
+     <div class="brand">
+         <span class="brand-name">INDU <span>Go</span></span>
+     </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- HOME -->
+     <section class="page active" id="home">
+
+          <!-- HERO SECTION -->
+          <section class="home-hero">
+             <h1>Ολοκληρωμένες Λύσεις Βιομηχανικής Συντήρησης</h1>
+             <p>
+             Διατηρήστε τη λειτουργία των δραστηριοτήτων σας με
+             εξειδικευμένη εξυπηρέτηση, επισκευές και προληπτική συντήρηση
+             </p>
+             <button class="home-primary-button" data-target="request">
+                 <span>Υποβολή αιτήματος</span>
+                 <span class="button-arrow">→</span>
+             </button>
+            </section>
+
+            <!-- SERVICES PREVIEW -->
+            <section class="home-services">
+
+               <div class="home-section-heading">
+                   <h2>Οι υπηρεσίες μας</h2>
+
+                   <button data-target="services">
+                      Προβολή όλων
+                   </button>
+               </div>
+
+                <div class="home-service-list">
+
+                 <article class="home-service-card">
+                     <img src="images/maintenace.avif"
+                        alt="Προληπτική συντήρηση">
+
+                       <div class="home-service-content">
+                          <h3>Προληπτική συντήρηση</h3>
+                          <p>Προγραμματισμένοι έλεγχοι</p>
+                      </div>
+                  </article>
+
+                 <article class="home-service-card">
+                      <img src="images/repair.avif"
+                         alt="Επισκευές">
+
+                      <div class="home-service-content">
+                          <h3>Επισκευές</h3>
+                          <p>Επισκευές εξοπλισμού</p>
+                      </div>
+                 </article>
+
+                 <article class="home-service-card">
+                     <img src="images/diagnostics.avif"
+                         alt="Τεχνική Διάγνωση">
+
+                       <div class="home-service-content">
+                          <h3>Τεχνική Διαγνωστική</h3>
+                          <p>Fault detection</p>
+                      </div>
+                  </article>
+
+                </div>
+
+           </section>
+
+
+           <!-- SUPPORT PREVIEW -->
+           <section class="home-support">
+
+              <div class="home-section-heading">
+                   <h2>Υποστήριξη κοντά σας</h2>
+                   <span>Δίκτυο εξυπηρέτησης</span>
+              </div>
+
+              <div class="home-map-preview">
+
+                 <span class="map-label">INDUSTRIAL DISTRICT</span>
+                 <span class="map-road"></span>
+                 <span class="home-map-marker marker-one"></span>
+                 <span class="home-map-marker marker-two"></span>
+                 <span class="home-map-marker marker-three"></span>
+                 <span class="map-road-label">Industrial Avenue</span>
+
+                </div>
+
+                <button class="home-map-button" data-target="map">
+                 Προβολή χάρτη →
+                </button>
+
+            </section>
+
+        </section>
+
+        <!-- SERVICES -->
+        <section class="page" id="services">
+            
+           <div class="services-page">
+
+              <!-- PAGE INTRO -->
+              <div class="services-intro">
+                  <h1>Υπηρεσίες</h1>
+                  <p>
+                     Πληροφορίες σχετικές με τη συντήρηση, τις επισκευές και τη
+                     διάγνωση βλαβών για τον βιομηχανικό σας εξοπλισμό.
+                  </p>
+
+                  <!-- SERVICE SUMMARY CARDS -->
+                  <div class="service-summary-list">
+
+                      <article class="service-summary-card">
+                         <img src="images/maintenace.avif" alt="Προληπτική συντήρηση">
+                         <div class="summary-content">
+                             <h3>Προληπτική συντήρηση</h3>
+                             <p>Τακτική φροντίδα και προγραμματισμένοι έλεγχοι.</p>
+                             <button class="service-more-button" data-toggle="preventive-more">
+                                  Περισσότερα →
+                             </button>
+                             <div class="service-more-content" id="preventive-more" hidden>
+                                    Περιλαμβάνει τακτικούς ελέγχους, καθαρισμό, λίπανση
+                                    και προγραμματισμένες εργασίες για την πρόληψη
+                                    βλαβών και τη διατήρηση της σωστής λειτουργίας
+                                    του εξοπλισμού.
+                             </div>
+                         </div>
+                     </article>
+
+                        <article class="service-summary-card">
+                           <img src="images/repair.avif" alt="Επισκευές">
+                           <div class="summary-content">
+                             <h3>Επισκευές</h3>
+                             <p>Έλεγχος βλαβών και επισκευή φθαρμένου εξοπλισμού.</p>
+                             <button class="service-more-button" data-toggle="repairs-more">
+                                 Περισσότερα →
+                             </button>
+                             <div class="service-more-content" id="repairs-more" hidden>
+                                 Περιλαμβάνει εντοπισμό και αποκατάσταση μηχανικών
+                                 ή ηλεκτρολογικών βλαβών, αντικατάσταση φθαρμένων
+                                 εξαρτημάτων και επαναφορά του εξοπλισμού σε
+                                 λειτουργική κατάσταση.
+                              </div>
+                          </div>
+                       </article>
+
+                        <article class="service-summary-card">
+                          <img src="images/diagnostics.avif" alt="Τεχνική Διαγνωστική">
+                          <div class="summary-content">
+                             <h3>Τεχνική Διαγνωστική</h3>
+                             <p>Εντοπισμός βλαβών και αξιολόγηση της κατάστασης του εξοπλισμού.</p>
+                             <button class="service-more-button" data-toggle="diagnostics-more">
+                               Περισσότερα →
+                             </button>
+                             <div class="service-more-content" id="diagnostics-more" hidden>
+                                 Περιλαμβάνει τεχνικούς ελέγχους και αξιολόγηση της
+                                 λειτουργίας του εξοπλισμού, με στόχο τον έγκαιρο
+                                 εντοπισμό δυσλειτουργιών και πιθανών προβλημάτων.
+                             </div>
+                          </div>
+                       </article>
+
+    </div>
+</div>
+
+
+                <!-- DETAILED SERVICES -->
+                <div class="services-details">
+
+                    <div class="services-divider"></div>
+
+                        <div class="services-details-intro">
+                            <h2>Γνωρίστε τις υπηρεσίες μας</h2>
+                            <p>
+                               Δείτε τις εργασίες και τον εξοπλισμό που καλύπτουμε
+                               και υποβάλετε το αίτημά σας.
+                            </p>
+                        </div>
+
+
+                     <!-- PREVENTIVE MAINTENANCE -->
+                       <article class="service-detail" id="preventive">
+ 
+                           <div class="service-detail-heading">
+                                <div class="service-icon">⌕</div>
+                                  <h2>Προληπτική συντήρηση</h2>
+                                </div>
+
+                               <p>
+                                 Προγραμματίστε τη συντήρηση με βάση την κατάσταση
+                                 του εξοπλισμού και το ωράριο λειτουργίας σας.
+                              </p>
+
+                               <div class="service-tasks">
+                                   <h3>Κύριες εργασίες</h3>
+                                    <ul>
+                                       <li>Έλεγχος φθορών, διαρροών και χαλαρών συνδέσεων.</li>
+                                       <li>Λίπανση κινούμενων μερών και έλεγχος ευθυγράμμισης.</li>
+                                       <li>Έλεγχος φίλτρων, ιμάντων και διαστημάτων συντήρησης.</li>
+                                   </ul>
+                               </div>
+
+                                <div class="equipment-box">
+                                   <h3>Εξοπλισμός που καλύπτεται</h3>
+                                    <p>
+                                       Αντλίες, κινητήρες, μειωτήρες, ταινιόδρομοι
+                                       και βιομηχανικοί συμπιεστές.
+                                    </p>
+                               </div>
+
+                               <button class="service-request-button" data-target="request">
+                                   Υποβολή αιτήματος <span>→</span>
+                               </button>
+
+                        </article>
+
+
+                        <div class="services-divider"></div>
+
+
+                        <!-- REPAIRS -->
+                        <article class="service-detail" id="repairs">
+
+                           <div class="service-detail-heading">
+                               <div class="service-icon">⚙</div>
+                                   <h2>Επισκευές</h2>
+                              </div>
+
+                                <p>
+                                    Αξιολόγηση των προβλημάτων του εξοπλισμού και καθορισμός
+                                    των απαραίτητων επισκευών πριν από την εκτέλεσή τους.
+                                </p>
+
+                                <div class="service-tasks">
+                                    <h3>Κύριες εργασίες</h3>
+                                    <ul>
+                                       <li>Εντοπισμός κατεστραμμένων ή φθαρμένων εξαρτημάτων.</li>
+                                       <li>Αντικατάσταση ή επισκευή των συμφωνημένων μηχανικών μερών.</li>
+                                       <li>Επανασυναρμολόγηση και έλεγχος λειτουργίας του εξοπλισμού.</li>
+                                   </ul>
+                               </div>
+
+                                <div class="equipment-box">
+                                   <h3>Εξοπλισμός που καλύπτεται</h3>
+                                   <p>
+                                     Αντλίες, συστήματα μετάδοσης κίνησης, ταινιόδρομοι,
+                                     υδραυλικές μονάδες και μηχανήματα παραγωγής.
+                                   </p>
+                                </div>
+
+                                <button class="service-request-button" data-target="request">
+                                    Υποβολή αιτήματος <span>→</span>
+                                </button>
+
+                        </article>
+
+
+                                <div class="services-divider"></div>
+
+
+                                <!-- TECHNICAL DIAGNOSTICS -->
+                                <article class="service-detail" id="diagnostics">
+
+                                <div class="service-detail-heading">
+                                   <div class="service-icon">⌖</div>
+                                   <h2>Τεχνική Διάγνωση</h2>
+                                </div>
+
+                                <p>
+                                   Διερεύνηση βλαβών και αξιοποίηση δεδομένων κατάστασης
+                                   για τον καθορισμό της επόμενης ενέργειας συντήρησης.
+                                </p>
+
+                                <div class="service-tasks">
+                                  <h3>Κύριες εργασίες</h3>
+                                  <ul>
+                                     <li>Αξιολόγηση συμπτωμάτων, κωδικών βλάβης και ιστορικού.</li>
+                                     <li>Μέτρηση κραδασμών, θερμοκρασίας και ηλεκτρικών σημάτων.</li>
+                                     <li>Καταγραφή ευρημάτων και προτεινόμενων επόμενων ενεργειών.</li>
+                                  </ul>
+                                </div>
+
+                                <div class="equipment-box">
+                                   <h3>Εξοπλισμός που καλύπτεται</h3>
+                                   <p>
+                                     Ηλεκτροκινητήρες, περιστρεφόμενα μηχανήματα,
+                                     πίνακες ελέγχου, αισθητήρες και αυτοματοποιημένος
+                                     εξοπλισμός παραγωγής.
+                                   </p>
+                                </div>
+
+                                <button class="service-request-button" data-target="request">
+                                   Υποβολή αιτήματος <span>→</span>
+                                </button>
+
+                        </article>
+
+                        <div class="services-divider"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- MAP -->
+        <section class="page" id="map">
+
+           <div class="map-page">
+
+                <!-- MAP INTRO -->
+                <div class="map-intro">
+
+                    <div>
+                      <h1>Σημεία εξυπηρέτησης</h1>
+                      <p>Βρείτε σημεία τεχνικής κάλυψης κοντά στις εγκαταστάσεις σας.</p>
+                    </div>
+ 
+                    <div class="map-search">
+                       <input type="text" id="map-search-input"
+                        placeholder="Αναζήτηση περιοχής ή τοποθεσίας">
+                        <button type="button" id="map-search-button" aria-label="Αναζήτηση">
+                           ⌕
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- INTERACTIVE MAP -->
+                <div class="map-wrapper">
+
+                  <div id="map-container"></div>
+
+                       <div class="map-coverage-label">
+                         Ενδεικτική κάλυψη · όχι υποκαταστήματα
+                      </div>
+
+                     <!-- MAP INFORMATION CARD -->
+                        <div class="map-info-card">
+
+                           <div class="map-info-content" id="map-info-content">
+                              <span id="map-info-label">INDU Go · Σημείο κάλυψης 01</span>
+
+                              <h2 id="map-info-title">Βιομηχανική περιοχή</h2>
+
+                              <p id="map-info-description">
+                                 Συντήρηση, επισκευές και τεχνική διαγνωστική
+                                 βιομηχανικού εξοπλισμού στην περιοχή.
+                              </p>
+                            </div>
+
+                           <button class="map-request-button" data-target="request">
+                               <span>Αίτημα υποστήριξης</span>
+                               <span>→</span>
+                           </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <!-- SUPPORT REQUEST -->
+        <section class="page" id="request">
+
+          <div class="request-page">
+
+               <!-- FORM INTRO -->
+               <div class="request-intro">
+                  <h1>Αίτημα υποστήριξης</h1>
+
+                  <p>
+                  Περιγράψτε τις ανάγκες του εξοπλισμού σας.
+                  Η ομάδα μας θα επικοινωνήσει μαζί σας για την
+                  οργάνωση της υποστήριξης.
+                  </p>
+
+                  <span class="required-note">* Υποχρεωτικά πεδία</span>
+
+                  <div class="form-error-summary" id="form-error-summary" hidden>
+                     <strong>Ελέγξτε τα πεδία της φόρμας.</strong>
+                     <p>Ορισμένα στοιχεία λείπουν ή χρειάζονται διόρθωση.</p>
+                  </div>
+               </div>
+
+                <form id="support-form" novalidate>
+
+                <!-- EQUIPMENT DETAILS -->
+                <div class="form-section">
+
+                    <div class="form-divider"></div>
+                      <h2>Στοιχεία εξοπλισμού</h2>
+
+                        <div class="form-field">
+                          <label for="equipment-category">
+                             Κατηγορία εξοπλισμού *
+                          </label>
+
+                        <select id="equipment-category" name="category" required>
+                         <option value="">Επιλέξτε κατηγορία</option>
+                         <option value="production">Εξοπλισμός παραγωγής και κατεργασίας</option>
+                         <option value="handling">Εξοπλισμός διακίνησης και αποθήκευσης υλικών</option>
+                         <option value="energy">Μηχανολογικός εξοπλισμός παραγωγής ενέργειας και Utilities</option>
+                         <option value="automation">Εξοπλισμός αυτοματισμού και ελέγχου</option>
+                         <option value="packaging">Εξοπλισμός συσκευασίας</option>
+                        </select>
+
+                        <small class="field-error" id="category-error"></small>
+                    </div>
+
+                    <div class="form-field">
+                       <label for="machine-type">
+                          Τύπος μηχανήματος *
+                       </label>
+
+                       <select id="machine-type" name="machine" required disabled>
+                          <option value="">Επιλέξτε πρώτα κατηγορία</option>
+                       </select>
+
+                       <small class="field-hint" id="machine-hint">
+                          Επιλέξτε κατηγορία για να εμφανιστούν οι διαθέσιμοι τύποι μηχανημάτων.
+                       </small>
+
+                       <small class="field-error" id="machine-error"></small>
+                    </div>
+
+                </div>
+
+                <!-- REQUEST DETAILS -->
+                <div class="form-section">
+
+                    <div class="form-divider"></div>
+                      <h2>Στοιχεία αιτήματος</h2>
+
+                       <div class="form-field">
+                          <label for="service-type">
+                             Τύπος υπηρεσίας *
+                          </label>
+
+                          <select id="service-type" name="service" required>
+                             <option value="">Επιλέξτε υπηρεσία</option>
+                             <option value="preventive">Προληπτική συντήρηση</option>
+                             <option value="repairs">Επισκευές</option>
+                             <option value="diagnostics">Τεχνική διαγνωστική</option>
+                          </select>
+
+                          <small class="field-error" id="service-error"></small>
+                          </div>
+
+                              <div class="form-field">
+                                 <label for="problem-description">
+                                     Πρόβλημα / απαιτούμενες εργασίες *
+                                 </label>
+
+                                 <textarea
+                                  id="problem-description"
+                                  name="description"
+                                  placeholder="Περιγράψτε το πρόβλημα, τα συμπτώματα ή τις απαιτούμενες εργασίες..."
+                                  required
+                                  ></textarea>
+
+                                  <small class="field-error" id="description-error"></small>
+                               </div>
+
+                            </div>
+
+                            <!-- PRIORITY -->
+                            <div class="form-section">
+
+                               <div class="form-divider"></div>
+                                 <h2>Προτεραιότητα</h2>
+
+                                 <p class="section-hint">
+                                     Επιλέξτε την επίπτωση στη λειτουργία σας *
+                                 </p>
+
+                                  <div class="priority-options">
+
+                                      <label class="priority-option">
+                                         <input type="radio" name="priority" value="low" required>
+                                         <span class="priority-radio"></span>
+                                            <span class="priority-text">
+                                             <strong>Χαμηλή</strong>
+                                             <small>Η λειτουργία δεν επηρεάζεται</small>
+                                           </span>
+                                      </label>
+
+                                      <label class="priority-option">
+                                         <input type="radio" name="priority" value="medium">
+                                         <span class="priority-radio"></span>
+                                          <span class="priority-text">
+                                             <strong>Μεσαία</strong>
+                                             <small>Ο εξοπλισμός δυσλειτουργεί</small>
+                                          </span>
+                                      </label>
+
+                                      <label class="priority-option">
+                                          <input type="radio" name="priority" value="high">
+                                          <span class="priority-radio"></span>
+                                          <span class="priority-text">
+                                             <strong>Υψηλή</strong>
+                                             <small>Η λειτουργία έχει διακοπεί</small>
+                                          </span>
+                                      </label>
+
+                                    </div>
+
+                                    <small class="field-error" id="priority-error"></small>
+
+                                </div>
+
+                                <!-- CONTACT DETAILS -->
+                                <div class="form-section">
+
+                                  <div class="form-divider"></div>
+                                  <h2>Στοιχεία επικοινωνίας</h2>
+
+                                   <div class="form-field">
+                                      <label for="contact-name">Ονοματεπώνυμο *</label>
+
+                                      <input
+                                       type="text"
+                                       id="contact-name"
+                                       name="name"
+                                       placeholder="Το ονοματεπώνυμό σας"
+                                       required
+                                       >
+
+                                       <small class="field-error" id="name-error"></small>
+                                  </div>
+
+                                  <div class="form-field">
+                                      <label for="company">
+                                          Εταιρεία / Οργανισμός (προαιρετικό)
+                                      </label>
+
+                                       <input
+                                        type="text"
+                                        id="company"
+                                        name="company"
+                                        placeholder="Όνομα εταιρείας ή οργανισμού"
+                                         >
+                                  </div>
+
+                                   <div class="form-field">
+                                      <label for="phone">Αριθμός τηλεφώνου *</label>
+
+                                      <input
+                                      type="tel"
+                                      id="phone"
+                                      name="phone"
+                                      placeholder="+30 69..."
+                                      required
+                                      >
+
+                                      <small class="field-error" id="phone-error"></small>
+                                   </div>
+
+                                   <div class="form-field">
+                                      <label for="email">Ηλεκτρονική διεύθυνση *</label>
+
+                                      <input
+                                      type="email"
+                                      id="email"
+                                      name="email"
+                                      placeholder="name@company.com"
+                                      required
+                                      >
+
+                                     <small class="field-error" id="email-error"></small>
+                                  </div>
+
+                                </div>
+
+                                <!-- SUBMISSION -->
+                                <div class="form-submit-section">
+
+                                  <p>
+                                     Θα χρησιμοποιήσουμε τα στοιχεία σας για να
+                                     επικοινωνήσουμε μαζί σας σχετικά με το αίτημα.
+                                  </p>
+
+                                  <button type="submit" class="form-submit-button">
+                                     <span>Υποβολή αιτήματος</span>
+                                     <span>→</span>
+                                  </button>
+
+                                </div>
+
+                                </form>
+
+                                <!-- SUCCESS MESSAGE -->
+                                <div class="success-overlay" id="success-overlay" hidden>
+                                   <div class="success-modal">
+                                       <div class="success-icon">✓</div>
+
+                                        <h2>Το αίτημά σας καταχωρήθηκε!</h2>
+
+                                        <p>
+                                          Ευχαριστούμε για την επικοινωνία.
+                                          Η ομάδα της INDU Go θα επικοινωνήσει μαζί σας.
+                                       </p>
+
+                                        <button type="button" id="success-close-button">
+                                          Επιστροφή
+                                       </button>
+                                 </div>
+                             </div>
+
+                            </div>
+                      </div>
+                  </div>
+                </div>   
+            </div>   
+                
+        </section>
+
+
+    </main>
+
+
+    <!-- SHARED BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <button class="nav-item active" data-target="home">
+            <span class="nav-icon">⌂</span>
+            <span>Αρχική</span>
+        </button>
+
+        <button class="nav-item" data-target="services">
+            <span class="nav-icon">&#x2699;&#xFE0E;</span>
+            <span>Υπηρεσίες</span>
+        </button>
+
+        <button class="nav-item" data-target="map">
+            <span class="nav-icon">⌖</span>
+            <span>Χάρτης</span>
+        </button>
+
+        <button class="nav-item" data-target="request">
+            <span class="nav-icon">▤</span>
+            <span>Αίτημα</span>
+        </button>
+
+    </nav>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
