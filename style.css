@@ -147,8 +147,8 @@ main {
 
 /* HERO SECTION */
 .home-hero {
-    min-height: 250px;
-    padding: 10px 24px 20px;
+    min-height: auto;
+    padding: 10px 24px 8px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -166,9 +166,8 @@ main {
     font-size: 14px;
     line-height: 1.4;
     color: #697587;
-    margin-bottom: 22px;
+    margin-bottom: 0;
 }
-
 .home-primary-button {
     width: 100%;
     min-height: 38px;
@@ -221,16 +220,35 @@ main {
     white-space: nowrap;
 }
 
+
 .home-service-list {
     display: flex;
     gap: 12px;
+
     overflow-x: auto;
+    overflow-y: hidden;
+
     scrollbar-width: none;
-    padding-bottom: 2px;
+    -ms-overflow-style: none;
+
+    padding: 5px 2px 12px;
+
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    touch-action: pan-x;
+    cursor: grab;
 }
 
 .home-service-list::-webkit-scrollbar {
     display: none;
+}
+
+.home-service-card {
+    flex: 0 0 156px;
+    height: 144px;
+
+    scroll-snap-align: start;
 }
 
 .home-service-card {
@@ -1114,4 +1132,17 @@ main {
         opacity: 1;
         transform: translateY(0);
     }
+}
+/* HOME REQUEST SECTION */
+
+.home-request {
+    padding: 20px 24px 30px;
+}
+
+.home-request .home-section-heading {
+    margin-bottom: 12px;
+}
+
+.home-request .home-primary-button {
+    width: 100%;
 }

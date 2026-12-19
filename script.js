@@ -58,7 +58,11 @@ serviceButtons.forEach(button => {
         }
     });
 });
-// INTERACTIVE MAP
+/* INTERACTIVE MAP */
+
+
+/* INTERACTIVE MAP */
+
 let mapInstance = null;
 
 function initializeMap() {
@@ -80,59 +84,68 @@ function initializeMap() {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mapInstance);
 
-   // Get information card elements
-const infoLabel = document.getElementById("map-info-label");
-const infoTitle = document.getElementById("map-info-title");
-const infoDescription = document.getElementById("map-info-description");
+    // Get information card elements
+    const infoLabel = document.getElementById("map-info-label");
+    const infoTitle = document.getElementById("map-info-title");
+    const infoDescription = document.getElementById("map-info-description");
+    const infoPhone = document.getElementById("map-info-phone");
+    const infoAddress = document.getElementById("map-info-address");
 
-// Function to update information card
-function updateMapInfo(number, location, description) {
+    // Function to update information card
+    function updateMapInfo(number, location, description, phone, address) {
 
-    infoLabel.textContent = `INDU Go · Σημείο κάλυψης ${number}`;
-    infoTitle.textContent = location;
-    infoDescription.textContent = description;
+        infoLabel.textContent = `INDU Go · Σημείο εξυπηρέτησης ${number}`;
+        infoTitle.textContent = location;
+        infoDescription.textContent = description;
+        infoPhone.textContent = phone;
+        infoAddress.textContent = address;
+
+    }
+
+    // Service point 1 – Aspropyrgos
+    const pointOne = L.marker([38.06, 23.59]).addTo(mapInstance);
+
+    pointOne.bindPopup(`
+        <strong>INDU Go – Κέντρο τεχνικής εξυπηρέτησης 01</strong>
+        <br>
+        Ασπρόπυργος
+        <br>
+        <small>Τηλέφωνο: 210 000 0013</small>
+    `);
+
+    pointOne.on("click", function() {
+        updateMapInfo(
+            "01",
+            "Ασπρόπυργος",
+            "Τεχνική υποστήριξη, συντήρηση και επισκευή βιομηχανικού εξοπλισμού.",
+            "210 000 0013",
+            "Οδός Αγίου Ιωάννη Στεφανή 123, Ασπρόπυργος"
+        );
+    });
+
+    // Service point 2 – Koropi
+    const pointTwo = L.marker([37.90, 23.87]).addTo(mapInstance);
+
+    pointTwo.bindPopup(`
+        <strong>INDU Go – Κέντρο τεχνικής εξυπηρέτησης 02</strong>
+        <br>
+        Κορωπί
+        <br>
+        <small>Τηλέφωνο: 210 000 0012</small>
+    `);
+
+    pointTwo.on("click", function() {
+        updateMapInfo(
+            "02",
+            "Κορωπί",
+            "Τεχνική υποστήριξη και προληπτική συντήρηση βιομηχανικών εγκαταστάσεων.",
+            "210 000 0012",
+            "Οδός Δ. Χ. Χατζηγιάννη 132, Κορωπί"
+        );
+    });
 
 }
 
-// Coverage point 1 – Aspropyrgos (illustrative)
-const pointOne = L.marker([38.06, 23.59]).addTo(mapInstance);
-
-pointOne.bindPopup(`
-    <strong>INDU Go – Σημείο κάλυψης 01</strong>
-    <br>
-    Ασπρόπυργος
-    <br>
-    <small>Ενδεικτικό σημείο τεχνικής κάλυψης.</small>
-`);
-
-pointOne.on("click", function() {
-    updateMapInfo(
-        "01",
-        "Ασπρόπυργος",
-        "Ενδεικτική τεχνική κάλυψη για συντήρηση, επισκευές και διαγνωστικό έλεγχο βιομηχανικού εξοπλισμού."
-    );
-});
-
-// Coverage point 2 – Koropi (illustrative)
-const pointTwo = L.marker([37.90, 23.87]).addTo(mapInstance);
-
-pointTwo.bindPopup(`
-    <strong>INDU Go – Σημείο κάλυψης 02</strong>
-    <br>
-    Κορωπί
-    <br>
-    <small>Ενδεικτικό σημείο τεχνικής κάλυψης.</small>
-`);
-
-pointTwo.on("click", function() {
-    updateMapInfo(
-        "02",
-        "Κορωπί",
-        "Ενδεικτική τεχνική κάλυψη για προληπτική συντήρηση και τεχνική υποστήριξη βιομηχανικών εγκαταστάσεων."
-    );
-});
-
-}
 // MAP SEARCH
 const searchInput = document.getElementById("map-search-input");
 const searchButton = document.getElementById("map-search-button");
@@ -486,18 +499,55 @@ successCloseButton.addEventListener("click", function() {
     errorSummary.hidden = true;
 
 });
-// LIVE CLOCK
-const clockElement = document.getElementById("live-clock");
 
-function updateClock() {
-    const now = new Date();
 
-    clockElement.textContent = now.toLocaleTimeString("el-GR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-    });
+/* SERVICES PREVIEW - INFINITE CAROUSEL */
+
+const homeServiceList = document.querySelector(".home-service-list");
+
+if (homeServiceList) {
+    const originalCards = Array.from(homeServiceList.children);
+
+    if (originalCards.length > 1) {
+        // Δημιουργία αντιγράφων για κυκλική κύλιση
+        originalCards.forEach(card => {
+            homeServiceList.appendChild(card.cloneNode(true));
+        });
+
+        originalCards.forEach(card => {
+            homeServiceList.insertBefore(
+                card.cloneNode(true),
+                homeServiceList.firstChild
+            );
+        });
+
+        const getCycleWidth = () => {
+            const firstOriginal = homeServiceList.children[originalCards.length];
+            const lastOriginal = homeServiceList.children[originalCards.length * 2 - 1];
+
+            return lastOriginal.offsetLeft +
+                lastOriginal.offsetWidth -
+                firstOriginal.offsetLeft +
+                12;
+        };
+
+        let cycleWidth = getCycleWidth();
+
+        // Αρχική θέση στο πρώτο σετ καρτών
+        homeServiceList.scrollLeft = cycleWidth;
+
+        // Κυκλική μετακίνηση
+        homeServiceList.addEventListener("scroll", () => {
+            if (homeServiceList.scrollLeft >= cycleWidth * 2) {
+                homeServiceList.scrollLeft -= cycleWidth;
+            } else if (homeServiceList.scrollLeft <= 0) {
+                homeServiceList.scrollLeft += cycleWidth;
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            cycleWidth = getCycleWidth();
+            homeServiceList.scrollLeft = cycleWidth;
+        });
+    }
 }
-
-updateClock();
-setInterval(updateClock, 1000);
