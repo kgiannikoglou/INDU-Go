@@ -1,4 +1,4 @@
-// PAGE NAVIGATION
+<// PAGE NAVIGATION
 const pages = document.querySelectorAll(".page");
 const navItems = document.querySelectorAll(".nav-item");
 const navigationButtons = document.querySelectorAll("[data-target]");
@@ -60,9 +60,6 @@ serviceButtons.forEach(button => {
 });
 /* INTERACTIVE MAP */
 
-
-/* INTERACTIVE MAP */
-
 let mapInstance = null;
 
 function initializeMap() {
@@ -85,35 +82,35 @@ function initializeMap() {
     }).addTo(mapInstance);
 
     // Get information card elements
+    const infoCard = document.querySelector(".map-info-card");
     const infoLabel = document.getElementById("map-info-label");
-    const infoTitle = document.getElementById("map-info-title");
     const infoDescription = document.getElementById("map-info-description");
     const infoPhone = document.getElementById("map-info-phone");
     const infoAddress = document.getElementById("map-info-address");
+
+    // Hide information card when map opens
+    infoCard.style.display = "none";
 
     // Function to update information card
     function updateMapInfo(number, location, description, phone, address) {
 
         infoLabel.textContent = `INDU Go · Σημείο εξυπηρέτησης ${number}`;
-        infoTitle.textContent = location;
         infoDescription.textContent = description;
         infoPhone.textContent = phone;
         infoAddress.textContent = address;
 
+        infoCard.style.display = "block";
     }
+
+    // Prevent clicks inside the information card from affecting the map
+    L.DomEvent.disableClickPropagation(infoCard);
 
     // Service point 1 – Aspropyrgos
     const pointOne = L.marker([38.06, 23.59]).addTo(mapInstance);
 
-    pointOne.bindPopup(`
-        <strong>INDU Go – Κέντρο τεχνικής εξυπηρέτησης 01</strong>
-        <br>
-        Ασπρόπυργος
-        <br>
-        <small>Τηλέφωνο: 210 000 0013</small>
-    `);
+    pointOne.on("click", function(e) {
+        L.DomEvent.stopPropagation(e);
 
-    pointOne.on("click", function() {
         updateMapInfo(
             "01",
             "Ασπρόπυργος",
@@ -126,15 +123,9 @@ function initializeMap() {
     // Service point 2 – Koropi
     const pointTwo = L.marker([37.90, 23.87]).addTo(mapInstance);
 
-    pointTwo.bindPopup(`
-        <strong>INDU Go – Κέντρο τεχνικής εξυπηρέτησης 02</strong>
-        <br>
-        Κορωπί
-        <br>
-        <small>Τηλέφωνο: 210 000 0012</small>
-    `);
+    pointTwo.on("click", function(e) {
+        L.DomEvent.stopPropagation(e);
 
-    pointTwo.on("click", function() {
         updateMapInfo(
             "02",
             "Κορωπί",
@@ -142,6 +133,11 @@ function initializeMap() {
             "210 000 0012",
             "Οδός Δ. Χ. Χατζηγιάννη 132, Κορωπί"
         );
+    });
+
+    // Close information card when clicking elsewhere on the map
+    mapInstance.on("click", function() {
+        infoCard.style.display = "none";
     });
 
 }
@@ -550,4 +546,4 @@ if (homeServiceList) {
             homeServiceList.scrollLeft = cycleWidth;
         });
     }
-}
+}>

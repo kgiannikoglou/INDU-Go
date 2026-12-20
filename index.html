@@ -50,7 +50,7 @@
                  <h2>Οι υπηρεσίες μας</h2>
 
                  <button data-target="services">
-                     Προβολή όλων
+                     Προβολή περισσότερων
                  </button>
               </div>
 
@@ -81,7 +81,7 @@
                          alt="Τεχνική Διάγνωση">
 
                       <div class="home-service-content">
-                          <h3>Τεχνική Διαγνωστική</h3>
+                          <h3>Τεχνική Διάγνωση</h3>
                           <p>Fault detection</p>
                       </div>
                   </article>
@@ -186,7 +186,7 @@
                         <article class="service-summary-card">
                           <img src="images/diagnostics.avif" alt="Τεχνική Διαγνωστική">
                           <div class="summary-content">
-                             <h3>Τεχνική Διαγνωστική</h3>
+                             <h3>Τεχνική Διάγνωση</h3>
                              <p>Εντοπισμός βλαβών και αξιολόγηση της κατάστασης του εξοπλισμού.</p>
                              <button class="service-more-button" data-toggle="diagnostics-more">
                                Περισσότερα →
@@ -349,7 +349,7 @@
 
            <div class="map-page">
 
-                <!-- MAP INTRO -->
+               <!-- MAP INTRO -->
                 <div class="map-intro">
 
                     <div>
@@ -370,31 +370,43 @@
                 <!-- INTERACTIVE MAP -->
                 <div class="map-wrapper">
 
-                  <div id="map-container"></div>
+                   <div id="map-container"></div>
 
-                  <!-- MAP INFORMATION CARD -->
-                 <div class="map-info-card">
-                     <div class="map-info-content">
-                          <span id="map-info-label">INDU Go </span>
+                 
+                    <!-- MAP INFORMATION CARD -->
+                    <div class="map-info-card">
+                      <div class="map-info-content">
 
-                          <h2 id="map-info-title">Ασπρόπυργος</h2>
+                          <div class="map-info-header">
+                              <span id="map-info-label">INDU Go</span>
+                         </div>
 
-                           <p id="map-info-description">
-                              Τεχνική υποστήριξη, συντήρηση και επισκευή βιομηχανικού εξοπλισμού.
-                           </p>
+                          <p id="map-info-description">
+                             Τεχνική υποστήριξη, συντήρηση και επισκευή βιομηχανικού εξοπλισμού.
+                          </p>
 
-                           <div class="map-contact-details">
-                              <p>
-                                 <strong>Τηλέφωνο:</strong>
-                                 <span id="map-info-phone">210 000 0013</span>
-                              </p>
+                          <div class="map-contact-details">
+                            <p>
+                                <strong>Τηλέφωνο:</strong>
+                                <span id="map-info-phone">210 000 0013</span>
+                            </p>
 
-                               <p>
-                                  <strong>Διεύθυνση:</strong>
-                                  <span id="map-info-address">Οδός Αγίου Ιωάννη Στεφανή 123, Ασπρόπυργος</span>
-                              </p>
+                             <p>
+                               <strong>Διεύθυνση:</strong>
+                               <span id="map-info-address">Οδός Αγίου Ιωάννη Στεφανή 123, Ασπρόπυργος</span>
+                            </p>
                           </div>
-                      </div>
+
+                          <!-- REQUEST BUTTON -->
+                          <div class="map-request">
+                            <button class="home-primary-button" data-target="request">
+                               <span>Υποβολή αιτήματος</span>
+                               <span class="button-arrow">→</span>
+                            </button>
+                          </div>
+
+                        </div>
+                     </div>
                   </div>
                </div>
            </div>
@@ -481,7 +493,7 @@
                              <option value="">Επιλέξτε υπηρεσία</option>
                              <option value="preventive">Προληπτική συντήρηση</option>
                              <option value="repairs">Επισκευές</option>
-                             <option value="diagnostics">Τεχνική διαγνωστική</option>
+                             <option value="diagnostics">Τεχνική διάγνωση</option>
                           </select>
 
                           <small class="field-error" id="service-error"></small>
