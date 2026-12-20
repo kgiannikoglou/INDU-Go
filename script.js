@@ -1,4 +1,4 @@
-<// PAGE NAVIGATION
+// PAGE NAVIGATION
 const pages = document.querySelectorAll(".page");
 const navItems = document.querySelectorAll(".nav-item");
 const navigationButtons = document.querySelectorAll("[data-target]");
